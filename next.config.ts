@@ -1,7 +1,21 @@
-import type { NextConfig } from "next";
+﻿import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+    experimental: {
+        instrumentationHook: true,
+    },
+    images: {
+        remotePatterns: [
+            {
+                protocol: "https",
+                hostname: "assets.coingecko.com",
+            },
+            {
+                protocol: "https",
+                hostname: "coin.images.coingecko.com",
+            },
+        ],
+    },
 };
 
 export default nextConfig;
