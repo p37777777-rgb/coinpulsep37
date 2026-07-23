@@ -3,11 +3,16 @@ import {fetcher} from "@/lib/Coingecko.actions";
 import {formatCurrency} from "@/lib/utils";
 
 const CoinOverview = async () => {
-    const coin = await fetcher<CoinDetailsData>
+    let coin: CoinDetailsData | null = null;
+try {
+    coin = await fetcher<CoinDetailsData>
     (
         'coins/bitcoin', {
             dex_pair_format:'symbol'
-        });
+    });
+  } catch (err) {
+    console.error('[CoinOverview] Failed to fetch:', err);
+  }
     return (
         <div id="coin-overview">
             <div className="header pt-2">
