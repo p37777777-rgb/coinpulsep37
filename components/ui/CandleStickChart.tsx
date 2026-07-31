@@ -17,7 +17,7 @@ const CandleStickChart = ({
     const chartRef = useRef<IChartApi|null>(null);
     const candleSeriesRef = useRef<ISeriesApi<"Candlestick">|null>(null);
 
-    const [loading, setLoading] = useState(false)
+
     const [Period, setPeriod] = useState(initialPeriod)
     const [ohlcData,setOhlcdata] = useState<OHLCData[]>(data ?? [])
     const [ispending, starttransition] = useTransition()
@@ -58,7 +58,12 @@ const CandleStickChart = ({
             width :container.clientWidth,
         })
         const series = chart.addSeries(CandlestickSeries,getCandlestickConfig());
-        series.setData(convertOHLCData(ohlcData))
+
+        const convertedToSeconds = ohlcData.map(
+            (item)=>
+                [Math.floor(item[0]/1000),item[1],item[2],item[3],item[4]] as OHLCData
+        );
+        series.setData(convertOHLCData(convertedToSeconds));
         chart.timeScale().fitContent();
 
         chartRef.current = chart;
@@ -75,7 +80,7 @@ const CandleStickChart = ({
             chartRef.current = null;
             candleSeriesRef.current = null;
         }
-    },[height])
+    },[height,Period])
 
     useEffect(() => {
         if(!candleSeriesRef.current) return;//蜡烛图还未初始化
@@ -100,7 +105,7 @@ const CandleStickChart = ({
                     {PERIOD_BUTTONS.map(({value,label})=>(
                         <button key={value} className={Period===value?"config-button-active":"config-button"}
                                 onClick={()=>handleperiodchange(value)}
-                                disabled={loading}>
+                                disabled={ispending}>
                             {label}
                         </button>
                     ))}
