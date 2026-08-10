@@ -1,12 +1,13 @@
-import DataTable from "@/components/ui/DataTable";
+﻿import DataTable from "@/components/ui/DataTable";
 import { cn, formatCurrency } from "@/lib/utils";
 import Link from "next/link";
 import { TrendingUp, TrendingDown } from "lucide-react";
 import { fetcher } from "@/lib/Coingecko.actions";
 import react, {Suspense} from "react";
 import CoinOverview from "@/components/home/CoinOverview";
-import { CoinOverviewFallback, TrendingCoinsFallback } from "@/components/home/fallback";
+import { CoinOverviewFallback, CategoriesFallback, TrendingCoinsFallback } from "@/components/home/fallback";
 import TrendingCoins from "@/components/home/TrendingCoins";
+import Categories from "@/components/home/Categories";
 
 
 const  Page = async ()=>{
@@ -24,7 +25,9 @@ const  Page = async ()=>{
 
             </section>
             <section className="w-full mt-7 space-y-4">
-                <p>Categories</p>
+                <Suspense fallback={<CategoriesFallback />} >
+                    <Categories />
+                </Suspense>
             </section>
         </main>
     );
@@ -33,26 +36,26 @@ const  Page = async ()=>{
 export default Page;
 /*
 const Page = async () => {
-    // 修复：用 try-catch 包裹 fetcher 调用
-    // 原代码直�?await 没有任何错误处理；fetcher 超时�?API 报错时，
-    // 整个页面会崩溃返�?500。现在失败时 coin �?null，页面降级显示提示文�?    let coin: CoinDetailsData | null = null;
+    // 淇锛氱敤 try-catch 鍖呰９ fetcher 璋冪敤
+    // 鍘熶唬鐮佺洿锟?await 娌℃湁浠讳綍閿欒澶勭悊锛沠etcher 瓒呮椂锟?API 鎶ラ敊鏃讹紝
+    // 鏁翠釜椤甸潰浼氬穿婧冭繑锟?500銆傜幇鍦ㄥけ璐ユ椂 coin 锟?null锛岄〉闈㈤檷绾ф樉绀烘彁绀烘枃锟?    let coin: CoinDetailsData | null = null;
     try {
         coin = await fetcher<CoinDetailsData>('coins/bitcoin', { localization: 'false' });
     } catch (err) {
-        // 将错误打印到服务端日志，方便排查网络/API 问题
+        // 灏嗛敊璇墦鍗板埌鏈嶅姟绔棩蹇楋紝鏂逛究鎺掓煡缃戠粶/API 闂
         console.error('[Page] Failed to fetch bitcoin data:', err);
     }
 
     const trendingCoins = await fetcher<{coins:TrendingCoin[]
     }>('search/trending',{ },300);
 
-    // 占位列定义，待趋势榜 API 接入后替�?data={[]} 为真实数�?    const placeholderColumns: DataTableColumn<{ id: number; name: string; price: number }>[] = [
+    // 鍗犱綅鍒楀畾涔夛紝寰呰秼鍔挎 API 鎺ュ叆鍚庢浛锟?data={[]} 涓虹湡瀹炴暟锟?    const placeholderColumns: DataTableColumn<{ id: number; name: string; price: number }>[] = [
         {
-            header: '币种',
+            header: '甯佺',
             cell: (row) => <span>{row.name}</span>,
         },
         {
-            header: '价格',
+            header: '浠锋牸',
             cell: (row) => <span>{formatCurrency(row.price)}</span>,
         },
     ];

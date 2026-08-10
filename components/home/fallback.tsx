@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import DataTable from '@/components/ui/DataTable';
 
 /** Skeleton placeholder while CoinOverview loads. */
@@ -64,6 +64,63 @@ export const TrendingCoinsFallback = () => {
         columns={columns}
         rowKey={(row) => row.id}
         tableClassName="trending-coins-table"
+      />
+    </div>
+  );
+};
+
+
+/** Skeleton placeholder while Categories loads, using DataTable layout. */
+export const CategoriesFallback = () => {
+  const skeletonData = Array.from({ length: 10 }, (_, i) => ({ id: i }));
+
+  const columns: DataTableColumn<{ id: number }>[] = [
+    {
+      header: 'Category',
+      cellClassName: 'category-cell',
+      cell: () => <div className="category-skeleton skeleton animate-pulse" />,
+    },
+    {
+      header: 'Top Gainers',
+      cellClassName: 'top-gainers-cell',
+      cell: () => (
+        <div className="flex gap-1">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="coin-skeleton skeleton animate-pulse" />
+          ))}
+        </div>
+      ),
+    },
+    {
+      header: '24h Change',
+      cellClassName: 'change-header-cell',
+      cell: () => (
+        <div className="change-cell">
+          <div className="change-icon skeleton animate-pulse" />
+          <div className="value-skeleton-sm skeleton animate-pulse" />
+        </div>
+      ),
+    },
+    {
+      header: 'Market Cap',
+      cellClassName: 'market-cap-cell',
+      cell: () => <div className="value-skeleton-md skeleton animate-pulse" />,
+    },
+    {
+      header: '24h Volume',
+      cellClassName: 'volume-cell',
+      cell: () => <div className="value-skeleton-lg skeleton animate-pulse" />,
+    },
+  ];
+
+  return (
+    <div id="categories-fallback" className="custom-scrollbar">
+      <h4>Top Categories</h4>
+      <DataTable
+        data={skeletonData}
+        columns={columns}
+        rowKey={(row) => row.id}
+        tableClassName="mt-3"
       />
     </div>
   );
