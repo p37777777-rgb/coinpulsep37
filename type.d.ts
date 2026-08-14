@@ -233,7 +233,7 @@ interface LiveDataProps {
 interface LiveCoinHeaderProps {
     name: string;
     image: string;
-    livePrice?: number;
+    livePrice: number;
     livePriceChangePercentage24h: number;
     priceChangePercentage30d: number;
     priceChange24h: number;

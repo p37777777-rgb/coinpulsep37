@@ -112,7 +112,7 @@ const CandleStickChart = ({
 
                 </div>
             </div>
-            <div ref={chartContainerRef}/>
+            <div ref={chartContainerRef} className="chart" />
         </div>
     );
 };

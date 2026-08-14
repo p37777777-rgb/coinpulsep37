@@ -36,26 +36,28 @@ const  Page = async ()=>{
 export default Page;
 /*
 const Page = async () => {
-    // 淇锛氱敤 try-catch 鍖呰９ fetcher 璋冪敤
-    // 鍘熶唬鐮佺洿锟?await 娌℃湁浠讳綍閿欒澶勭悊锛沠etcher 瓒呮椂锟?API 鎶ラ敊鏃讹紝
-    // 鏁翠釜椤甸潰浼氬穿婧冭繑锟?500銆傜幇鍦ㄥけ璐ユ椂 coin 锟?null锛岄〉闈㈤檷绾ф樉绀烘彁绀烘枃锟?    let coin: CoinDetailsData | null = null;
+    // 修复：用 try-catch 包裹 fetcher 调用。
+    // 原代码直接 await，没有任何错误处理；fetcher 超时或 API 报错时，
+    // 整个页面会崩溃并返回 500。现在失败时 coin 为 null，页面降级显示提示文本。
+    let coin: CoinDetailsData | null = null;
     try {
         coin = await fetcher<CoinDetailsData>('coins/bitcoin', { localization: 'false' });
     } catch (err) {
-        // 灏嗛敊璇墦鍗板埌鏈嶅姟绔棩蹇楋紝鏂逛究鎺掓煡缃戠粶/API 闂
+        // 将错误打印到服务端日志，方便排查网络/API 问题。
         console.error('[Page] Failed to fetch bitcoin data:', err);
     }
 
     const trendingCoins = await fetcher<{coins:TrendingCoin[]
     }>('search/trending',{ },300);
 
-    // 鍗犱綅鍒楀畾涔夛紝寰呰秼鍔挎 API 鎺ュ叆鍚庢浛锟?data={[]} 涓虹湡瀹炴暟锟?    const placeholderColumns: DataTableColumn<{ id: number; name: string; price: number }>[] = [
+    // 占位列定义，待趋势榜 API 接入后替换 data={[]} 为真实数据。
+    const placeholderColumns: DataTableColumn<{ id: number; name: string; price: number }>[] = [
         {
-            header: '甯佺',
+            header: '币种',
             cell: (row) => <span>{row.name}</span>,
         },
         {
-            header: '浠锋牸',
+            header: '价格',
             cell: (row) => <span>{formatCurrency(row.price)}</span>,
         },
     ];

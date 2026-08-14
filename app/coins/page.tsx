@@ -26,11 +26,14 @@ const Coins = async ({searchParams}:NextPageProps) => {
     const columns: DataTableColumn<CoinMarketData>[] = [
         {
             header: 'Rank',
-            cellClassName: 'rank_cell',
+            cellClassName: 'rank-cell',
             cell: (coin) => (
                 <>
                     #{coin.market_cap_rank}
-                    <Link href={`/coins/${coin.id}`} aria-label="View coin" />
+                    <Link
+                        href={`/coins/${coin.id}`}
+                        aria-label={`View ${coin.name}`}
+                    />
                 </>
             ),
         },

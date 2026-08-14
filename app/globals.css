@@ -500,14 +500,82 @@
   }
 
   #coin-details-page {
-    @apply py-12 px-4 sm:px-6 mx-auto max-w-360 size-full grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 items-center gap-6 xl:gap-10 justify-center;
+    @apply py-8 sm:py-12 px-4 sm:px-6 mx-auto max-w-360 size-full grid grid-cols-1 lg:grid-cols-[minmax(0,2.25fr)_minmax(18rem,1fr)] xl:grid-cols-[minmax(0,2.5fr)_minmax(20rem,1fr)] items-start gap-8 xl:gap-10 justify-center;
 
     .primary {
-      @apply size-full xl:col-span-2;
+      @apply min-w-0 size-full;
+    }
+
+    .coin-detail-header {
+      @apply mb-5 flex flex-wrap items-center justify-between gap-5 rounded-xl border border-purple-100/10 bg-dark-500/80 p-5 shadow-lg shadow-black/10;
+    }
+
+    .coin-identity {
+      @apply flex min-w-0 items-center gap-4;
+    }
+
+    .coin-detail-header img {
+      @apply size-14 shrink-0 rounded-full ring-4 ring-green-400/10 sm:size-16;
+    }
+
+    .coin-detail-name {
+      @apply truncate text-xl font-semibold tracking-tight sm:text-2xl;
+    }
+
+    .coin-detail-name span {
+      @apply text-sm font-medium text-purple-100/50 sm:text-base;
+    }
+
+    .coin-detail-price-row {
+      @apply mt-1 flex flex-wrap items-center gap-3;
+    }
+
+    .coin-detail-price-row h1 {
+      @apply text-2xl font-bold tracking-tight sm:text-3xl;
+    }
+
+    .coin-rank {
+      @apply inline-flex items-center gap-1.5 rounded-full border border-green-400/20 bg-green-400/10 px-3 py-1.5 text-xs font-semibold text-green-300 sm:text-sm;
+    }
+
+    .change-positive {
+      @apply font-semibold text-green-400;
+    }
+
+    .change-negative {
+      @apply font-semibold text-red-400;
+    }
+
+    .chart-shell {
+      @apply overflow-hidden rounded-xl border border-purple-100/10 bg-dark-500 p-2 shadow-lg shadow-black/10 sm:p-4;
+    }
+
+    .chart-empty {
+      @apply flex min-h-90 flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-purple-100/10 bg-dark-400/30 px-6 text-center;
+
+      p {
+        @apply text-sm font-semibold text-purple-100/70;
+      }
+
+      span {
+        @apply text-xs text-purple-100/40;
+      }
+    }
+
+    .coin-description {
+      @apply max-w-3xl text-sm leading-7 text-purple-100/70 sm:text-base;
+    }
+
+    .coin-links {
+      @apply mt-5 flex flex-wrap gap-2;
+    }
+
+    .coin-link {
+      @apply inline-flex items-center gap-1.5 rounded-md border border-purple-100/10 bg-dark-500 px-3 py-2 text-sm font-medium text-green-300 transition-colors hover:border-green-400/30 hover:bg-green-400/10;
     }
 
     .secondary {
-      @apply size-full max-lg:mt-8 lg:col-span-1;
+      @apply min-w-0 size-full max-lg:mt-0;
     }
 
     .exchange-section {
@@ -519,30 +587,42 @@
     }
 
     .exchange-table {
-      @apply bg-dark-500 rounded-xl overflow-hidden mt-5;
+      @apply mt-4 overflow-hidden rounded-xl border border-purple-100/10 bg-dark-500;
+
+      table {
+        @apply min-w-150;
+      }
+
+      thead {
+        @apply border-b border-purple-100/10 bg-dark-400/50;
+      }
+
+      th {
+        @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-purple-100/50;
+      }
+
+      td {
+        @apply border-b border-purple-100/5 px-4 py-3.5;
+      }
+
+      tbody tr {
+        @apply transition-colors hover:bg-purple-100/5;
+      }
+
+      tbody tr:last-child td {
+        @apply border-b-0;
+      }
 
       .exchange-name {
-        @apply text-green-500 font-bold;
-
-        a {
-          @apply absolute inset-0 z-10;
-        }
+        @apply font-semibold text-green-300;
       }
 
-      .pair {
-        @apply font-medium h-full flex gap-1 py-4 pr-5 space-x-2;
-
-        p {
-          @apply truncate max-w-20 md:max-w-30 h-full;
-        }
+      .market-pair {
+        @apply font-medium text-purple-100/70;
       }
 
-      .price-cell {
-        @apply font-medium;
-      }
-
-      .time-cell {
-        @apply pr-5 text-end;
+      .market-price {
+        @apply text-right font-semibold text-purple-50;
       }
     }
 
@@ -550,17 +630,21 @@
       @apply w-full mt-8 space-y-4;
 
       h4 {
-        @apply text-xl md:text-2xl font-semibold mb-2 pb-3;
+        @apply mb-3 pb-2 text-xl font-semibold tracking-tight md:text-2xl;
       }
 
       .details-grid {
-        @apply rounded-lg grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-2 gap-3 sm:gap-5;
+        @apply grid grid-cols-2 gap-3 sm:gap-4;
 
         li {
-          @apply text-base bg-dark-500 px-5 py-6 rounded-lg flex flex-col gap-3;
+          @apply flex min-h-24 flex-col justify-between gap-3 rounded-lg border border-purple-100/10 bg-dark-500 p-4 transition-colors hover:border-green-400/20 hover:bg-dark-400/70 sm:p-5;
 
           .label {
-            @apply text-purple-100;
+            @apply text-xs font-medium uppercase tracking-wider text-purple-100/50;
+          }
+
+          strong {
+            @apply break-words text-sm font-semibold text-purple-50 sm:text-lg;
           }
 
           .link {
