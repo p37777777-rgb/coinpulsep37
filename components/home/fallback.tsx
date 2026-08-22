@@ -28,7 +28,7 @@ export const TrendingCoinsFallback = () => {
 
   const columns: DataTableColumn<{ id: number }>[] = [
     {
-      header: 'Name',
+      header: '名称',
       cellClassName: 'name-cell',
       cell: () => (
         <div className="name-link">
@@ -38,7 +38,7 @@ export const TrendingCoinsFallback = () => {
       ),
     },
     {
-      header: '24h Change',
+      header: '24小时涨跌',
       cellClassName: 'change-cell',
       cell: () => (
         <div className="price-change">
@@ -48,7 +48,7 @@ export const TrendingCoinsFallback = () => {
       ),
     },
     {
-      header: 'Price',
+      header: '价格',
       cellClassName: 'price-cell',
       cell: () => (
         <div className="price-line skeleton animate-pulse" />
@@ -58,7 +58,7 @@ export const TrendingCoinsFallback = () => {
 
   return (
     <div id="trending-coins-fallback">
-      <h4>Trending Coins</h4>
+      <h4>热门币种</h4>
       <DataTable
         data={skeletonData}
         columns={columns}
@@ -76,12 +76,12 @@ export const CategoriesFallback = () => {
 
   const columns: DataTableColumn<{ id: number }>[] = [
     {
-      header: 'Category',
+      header: '分类',
       cellClassName: 'category-cell',
       cell: () => <div className="category-skeleton skeleton animate-pulse" />,
     },
     {
-      header: 'Top Gainers',
+      header: '热门币种',
       cellClassName: 'top-gainers-cell',
       cell: () => (
         <div className="flex gap-1">
@@ -92,7 +92,7 @@ export const CategoriesFallback = () => {
       ),
     },
     {
-      header: '24h Change',
+      header: '24小时涨跌',
       cellClassName: 'change-header-cell',
       cell: () => (
         <div className="change-cell">
@@ -102,12 +102,12 @@ export const CategoriesFallback = () => {
       ),
     },
     {
-      header: 'Market Cap',
+      header: '市值',
       cellClassName: 'market-cap-cell',
       cell: () => <div className="value-skeleton-md skeleton animate-pulse" />,
     },
     {
-      header: '24h Volume',
+      header: '24小时成交量',
       cellClassName: 'volume-cell',
       cell: () => <div className="value-skeleton-lg skeleton animate-pulse" />,
     },
@@ -115,7 +115,7 @@ export const CategoriesFallback = () => {
 
   return (
     <div id="categories-fallback" className="custom-scrollbar">
-      <h4>Top Categories</h4>
+      <h4>热门分类</h4>
       <DataTable
         data={skeletonData}
         columns={columns}

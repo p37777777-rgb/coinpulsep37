@@ -164,11 +164,11 @@
   }
 
   .badge-up {
-    @apply bg-green-600/20! text-green-600!;
+    @apply bg-red-500/20! text-red-500!;
   }
 
   .badge-down {
-    @apply bg-red-500/20! text-red-500!;
+    @apply bg-green-600/20! text-green-600!;
   }
 
   .skeleton {
@@ -183,6 +183,22 @@
 
       a {
         @apply mb-0;
+      }
+
+      .brand-lockup {
+        @apply flex items-center gap-2;
+      }
+
+      .brand-mark {
+        @apply block size-7 overflow-hidden;
+
+        img {
+          @apply h-7 w-auto max-w-none;
+        }
+      }
+
+      .brand-name {
+        @apply text-xl font-semibold tracking-tight text-white;
       }
 
       nav {
@@ -539,11 +555,11 @@
     }
 
     .change-positive {
-      @apply font-semibold text-green-400;
+      @apply font-semibold text-red-400;
     }
 
     .change-negative {
-      @apply font-semibold text-red-400;
+      @apply font-semibold text-green-400;
     }
 
     .chart-shell {
@@ -739,6 +755,64 @@
     .group {
       @apply bg-dark-500 text-purple-100;
     }
+
+    .search-overlay {
+      @apply fixed inset-0 z-50 flex items-start justify-center bg-black/65 px-4 pt-[12vh] backdrop-blur-sm;
+    }
+
+    .dialog {
+      @apply w-full overflow-hidden rounded-lg border border-purple-100/15 bg-dark-400 shadow-2xl;
+    }
+
+    .search-header {
+      @apply flex items-center gap-3 border-b border-purple-100/10 px-4;
+    }
+
+    .search-header input {
+      @apply h-14 min-w-0 flex-1 border-0 bg-transparent text-base text-white outline-none placeholder:text-gray-400;
+    }
+
+    .close-button {
+      @apply flex size-8 shrink-0 items-center justify-center rounded-md text-gray-400 transition hover:bg-dark-500 hover:text-white;
+    }
+
+    .search-results {
+      @apply max-h-[min(28rem,60vh)] overflow-y-auto p-2;
+    }
+
+    .search-heading {
+      @apply flex items-center gap-2 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-gray-400;
+    }
+
+    .search-status {
+      @apply ml-auto normal-case font-normal tracking-normal text-gray-500;
+    }
+
+    .search-item {
+      @apply grid w-full grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-3 rounded-md border border-transparent px-3 py-2 text-left transition hover:border-purple-100/10 hover:bg-dark-500;
+    }
+
+    .search-item img,
+    .coin-placeholder {
+      @apply size-9 rounded-full bg-dark-500 object-cover;
+    }
+
+    .coin-info {
+      @apply flex min-w-0 flex-col;
+    }
+
+    .coin-info strong {
+      @apply truncate text-sm font-medium text-white;
+    }
+
+    .coin-symbol,
+    .coin-rank {
+      @apply text-xs text-gray-400;
+    }
+
+    .coin-rank {
+      @apply tabular-nums;
+    }
   }
 
   .dialog {
@@ -779,22 +853,26 @@
     @apply w-full space-y-5;
 
     h4 {
-      @apply text-2xl font-semibold;
+      @apply text-3xl font-semibold;
     }
 
     .panel {
-      @apply space-y-2 bg-dark-500 px-5 py-7 rounded-lg;
+      @apply space-y-3 rounded-lg bg-dark-500 p-5 sm:p-6;
     }
 
     .input-wrapper {
-      @apply bg-dark-400 h-12 w-full rounded-md flex items-center justify-between py-4 pr-4;
+      @apply flex min-h-14 w-full items-center justify-between rounded-md bg-dark-400 px-4 py-2;
 
       .input {
-        @apply flex-1 text-lg! border-none font-medium bg-dark-400! focus-visible:ring-0 shadow-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none;
+        @apply h-10! flex-1 border-none bg-dark-400! px-0! text-lg! font-medium shadow-none focus-visible:ring-0 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none;
       }
 
       .coin-info {
-        @apply flex items-center gap-1;
+        @apply flex shrink-0 items-center gap-2 border-l border-purple-100/10 pl-4;
+
+        img {
+          @apply size-5 rounded-full;
+        }
 
         p {
           @apply font-semibold text-base text-purple-100;
@@ -802,27 +880,15 @@
       }
     }
 
-    .divider {
-      @apply relative flex justify-center items-center my-4;
-
-      .line {
-        @apply h-px z-10 w-full bg-dark-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
-      }
-
-      .icon {
-        @apply size-8 z-20 bg-dark-400 rounded-full p-2 text-green-500;
-      }
-    }
-
     .output-wrapper {
-      @apply bg-dark-400 h-12 w-full rounded-md flex items-center justify-between py-4 pl-4;
+      @apply flex min-h-14 w-full items-center justify-between rounded-md bg-dark-400 py-2 pl-4;
 
       p {
-        @apply text-base font-medium;
+        @apply min-w-0 truncate text-lg font-medium tabular-nums;
       }
 
       .select-trigger {
-        @apply w-fit! border-none! cursor-pointer! h-12! bg-dark-400! hover:bg-dark-400! focus-visible:ring-0!;
+        @apply h-10! w-fit! shrink-0 border-none! border-l! border-purple-100/10! bg-dark-400! px-4! hover:bg-dark-400! focus-visible:ring-0!;
 
         .select-value {
           @apply font-semibold! text-xs! text-purple-100!;

@@ -36,34 +36,34 @@ const page = async ({params}:NextPageProps)=>{
 
     const coinDetails = [
         {
-            label:"Market Cap",
+            label:"市值",
             value:formatCurrency(coinData.market_data.market_cap.usd)
         },
         {
-            label:"Market Cap Rank",
+            label:"市值排名",
             value:`# ${coinData.market_cap_rank}`
         },
         {
-            label:"Total Volumn",
+            label:"总成交量",
             value:formatCurrency(coinData.market_data.total_volume.usd),
         },
         {
-            label:"Website",
+            label:"官方网站",
             value:"-",
             link:coinData.links.homepage[0],
-            linkText:'Homepage'
+            linkText:'主页'
         },
         {
-            label:"Explorer",
+            label:"区块浏览器",
             value:"-",
             link:coinData.links.blockchain_site[0],
-            linkText:'Explorer'
+            linkText:'浏览器'
         },
         {
-            label:"Community",
+            label:"社区",
             value:"-",
             link:coinData.links.subreddit_url,
-            linkText:'Community'
+            linkText:'社区'
         }
     ]
 
@@ -78,7 +78,7 @@ const page = async ({params}:NextPageProps)=>{
     return <main id = "coin-details-page">
         <section className="primary">
             <LiveDataWrapper coinId = {id} poolId = {pool.id} coin = {coinData} coinOHLCData = {coinOHLCData}>
-                <h4>Exchange Listings</h4>
+                <h4>交易所列表</h4>
             </LiveDataWrapper>
         </section>
 
@@ -90,7 +90,7 @@ const page = async ({params}:NextPageProps)=>{
             />
 
             <div className="details">
-                <h4>CoinDetails</h4>
+                <h4>币种详情</h4>
                 <ul className="details-grid">
                     {coinDetails.map(({label, value, link, linkText},index)=>(
                         <li key={index}>
@@ -111,8 +111,6 @@ const page = async ({params}:NextPageProps)=>{
                     ))}
                 </ul>
             </div>
-
-            <p>Top Gainer and Loser</p>
         </section>
     </main>
 
@@ -185,32 +183,32 @@ const CoinDetailsPage = async ({ params }: CoinDetailsPageProps) => {
                 </div>
 
                 <section className="details">
-                    <h4>About {coin.name}</h4>
+                    <h4>关于 {coin.name}</h4>
                     <p className="coin-description">{stripHtml(coin.description?.en)}</p>
                     <div className="coin-links">
-                        {homepage && <a className="coin-link" href={homepage} target="_blank" rel="noreferrer"><Globe2 size={15} /><span>Website</span><ArrowUpRight size={13} /></a>}
-                        {explorer && <a className="coin-link" href={explorer} target="_blank" rel="noreferrer"><ExternalLink size={15} /><span>Explorer</span><ArrowUpRight size={13} /></a>}
-                        {coin.links.subreddit_url && <a className="coin-link" href={coin.links.subreddit_url} target="_blank" rel="noreferrer"><ExternalLink size={15} /><span>Community</span><ArrowUpRight size={13} /></a>}
+                        {homepage && <a className="coin-link" href={homepage} target="_blank" rel="noreferrer"><Globe2 size={15} /><span>官方网站</span><ArrowUpRight size={13} /></a>}
+                        {explorer && <a className="coin-link" href={explorer} target="_blank" rel="noreferrer"><ExternalLink size={15} /><span>区块浏览器</span><ArrowUpRight size={13} /></a>}
+                        {coin.links.subreddit_url && <a className="coin-link" href={coin.links.subreddit_url} target="_blank" rel="noreferrer"><ExternalLink size={15} /><span>社区</span><ArrowUpRight size={13} /></a>}
                     </div>
                 </section>
             </section>
 
             <section className="secondary">
                 <section className="details">
-                    <h4>Market Stats</h4>
+                    <h4>市场统计</h4>
                     <ul className="details-grid">
-                        <li><span className="label">Market cap</span><strong>{formatCurrency(coin.market_data.market_cap.usd)}</strong></li>
-                        <li><span className="label">24h volume</span><strong>{formatCurrency(coin.market_data.total_volume.usd)}</strong></li>
-                        <li><span className="label">Market rank</span><strong>#{coin.market_cap_rank}</strong></li>
-                        <li><span className="label">24h change</span><strong className={change24h >= 0 ? "change-positive" : "change-negative"}>{formatPercentage(change24h)}</strong></li>
+                        <li><span className="label">市值</span><strong>{formatCurrency(coin.market_data.market_cap.usd)}</strong></li>
+                        <li><span className="label">24小时成交量</span><strong>{formatCurrency(coin.market_data.total_volume.usd)}</strong></li>
+                        <li><span className="label">市值排名</span><strong>#{coin.market_cap_rank}</strong></li>
+                        <li><span className="label">24小时涨跌</span><strong className={change24h >= 0 ? "change-positive" : "change-negative"}>{formatPercentage(change24h)}</strong></li>
                     </ul>
                 </section>
 
                 <section className="exchange-section">
-                    <h4>Top Markets</h4>
+                    <h4>热门市场</h4>
                     <div className="exchange-table custom-scrollbar">
                         <table className="w-full text-sm">
-                            <thead><tr><th>Exchange</th><th>Pair</th><th>Price</th></tr></thead>
+                            <thead><tr><th>交易所</th><th>交易对</th><th>价格</th></tr></thead>
                             <tbody>
                                 {coin.tickers.slice(0, 8).map((ticker, index) => (
                                     <tr key={`${ticker.market.name}-${ticker.base}-${ticker.target}-${index}`}>

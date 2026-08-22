@@ -21,24 +21,24 @@ const LiveDataWrapper = ({
 
     const tradeColumns: DataTableColumn<Ticker>[] = [
         {
-            header: "Market",
+            header: "市场",
             cell: (ticker) => <span className="font-semibold text-green-300">{ticker.market.name}</span>,
             cellClassName: "price-cell",
         },
         {
-            header: "Pair",
+            header: "交易对",
             cell: (ticker) => <span className="uppercase text-purple-100/70">{ticker.base}/{ticker.target}</span>,
             cellClassName: "amount-cell",
         },
         {
-            header: "Price",
+            header: "价格",
             cell: (ticker) => (
                 <span className="inline-flex items-center justify-end gap-1.5 font-semibold">
                     {formatCurrency(ticker.converted_last.usd)}
                     <TrendIcon
                         size={16}
-                        className={isPriceUp ? "text-green-400" : "text-red-400"}
-                        aria-label={isPriceUp ? "Price increased in the last 24 hours" : "Price decreased in the last 24 hours"}
+                        className={isPriceUp ? "text-red-400" : "text-green-400"}
+                        aria-label={isPriceUp ? "过去24小时上涨" : "过去24小时下跌"}
                     />
                 </span>
             ),
@@ -67,7 +67,7 @@ const LiveDataWrapper = ({
             </div>
             <Separator className="divider" />
             <section className="trades" aria-labelledby="recent-trades-title">
-                <h4 id="recent-trades-title">Recent Trades</h4>
+                <h4 id="recent-trades-title">最新交易</h4>
                 {recentTrades.length > 0 ? (
                     <DataTable
                         columns={tradeColumns}
@@ -77,7 +77,7 @@ const LiveDataWrapper = ({
                     />
                 ) : (
                     <div className="rounded-xl border border-dashed border-purple-100/10 bg-dark-500 px-5 py-10 text-center text-sm text-purple-100/60">
-                        Recent trade data is temporarily unavailable.
+                        暂无最新交易数据。
                     </div>
                 )}
             </section>

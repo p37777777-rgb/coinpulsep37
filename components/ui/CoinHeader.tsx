@@ -16,21 +16,21 @@ const CoinHeader = ({
     const isPriceChangeUp = priceChange24h > 0;
     const stats = [
         {
-            label:'Today',
+            label:'今日',
             value:livePriceChangePercentage24h,
             isUp:isTrendingUp,
             formatter:formatPercentage,
             showIcon:true
         },
         {
-            label:'30 Days',
+            label:'30天',
             value:priceChangePercentage30d,
             isUp:isThirtyDayUp,
             formatter:formatPercentage,
             showIcon:true
         },
         {
-            label:'Price Change (24h)',
+            label:'价格变化（24小时）',
             value:priceChange24h,
             isUp:isPriceChangeUp,
             formatter:formatCurrency,
@@ -59,8 +59,8 @@ const CoinHeader = ({
                     <li key={stat.label}>
                         <p className="label">{stat.label}</p>
                         <div className={cn('value',{
-                            'text-green-500':stat.isUp,
-                            'text-red-500':!stat.isUp,
+                    'text-red-500':stat.isUp,
+                    'text-green-500':!stat.isUp,
                         })}>
                             <p>{stat.formatter(stat.value)}</p>
                             {stat.showIcon && (stat.isUp?(

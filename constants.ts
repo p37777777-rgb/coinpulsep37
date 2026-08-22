@@ -7,15 +7,15 @@ import {
 
 export const navItems = [
     {
-        label: 'Home',
+        label: '首页',
         href: '/',
     },
     {
-        label: 'Search',
+        label: '搜索',
         href: '/',
     },
     {
-        label: 'All Coins',
+        label: '全部币种',
         href: '/coins',
     },
 ];
@@ -27,8 +27,8 @@ const CHART_COLORS = {
     border: '#1a2332',
     crosshairVertical: '#ffffff40',
     crosshairHorizontal: '#ffffff20',
-    candleUp: '#158A6E',
-    candleDown: '#EB1C36',
+    candleUp: '#EB1C36',
+    candleDown: '#158A6E',
 } as const;
 
 export const getCandlestickConfig = (): CandlestickSeriesPartialOptions => ({

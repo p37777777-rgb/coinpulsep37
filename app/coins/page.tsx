@@ -1,7 +1,6 @@
 import React from 'react'
 import {fetcher} from "@/lib/Coingecko.actions";
 import DataTable from "@/components/ui/DataTable";
-import header from "@/components/Header";
 import Link from "next/link";
 
 import {cn, formatCurrency, formatPercentage} from "@/lib/utils";
@@ -25,7 +24,7 @@ const Coins = async ({searchParams}:NextPageProps) => {
 
     const columns: DataTableColumn<CoinMarketData>[] = [
         {
-            header: 'Rank',
+            header: '排名',
             cellClassName: 'rank-cell',
             cell: (coin) => (
                 <>
@@ -38,7 +37,7 @@ const Coins = async ({searchParams}:NextPageProps) => {
             ),
         },
         {
-            header: 'Token',
+            header: '币种',
             cellClassName: 'token-cell',
             cell: (coin) => (
                 <div className="token-info">
@@ -50,12 +49,12 @@ const Coins = async ({searchParams}:NextPageProps) => {
             )
         },
         {
-            header: 'Price',
+            header: '价格',
             cellClassName: 'price-cell',
             cell: (coin) => formatCurrency(coin.current_price)
         },
         {
-            header: '24h Change',
+            header: '24小时涨跌',
             cellClassName: 'change-cell',
             cell: (coin) => {
                 const isTrendingUp = coin.price_change_percentage_24h>0;
@@ -63,8 +62,8 @@ const Coins = async ({searchParams}:NextPageProps) => {
                     //负号是数字自带的
                     <span className={
                         cn('change-value',{
-                            'text-green-600':isTrendingUp,
-                            'text-red-500':!isTrendingUp,
+                            'text-red-500':isTrendingUp,
+                            'text-green-600':!isTrendingUp,
                         })}
                     >
                         <p className="flex items-center">
@@ -81,7 +80,7 @@ const Coins = async ({searchParams}:NextPageProps) => {
             },
         },
         {
-            header: 'Market Cap',
+            header: '市值',
             cellClassName: 'market-cap-cell',
             cell: (coin) => formatCurrency(coin.market_cap),
         }
@@ -95,7 +94,7 @@ const Coins = async ({searchParams}:NextPageProps) => {
 return(
         <main id="coins-page">
             <div className="content">
-                <h4>All Coins</h4>
+                <h4>全部币种</h4>
 
                 <DataTable
                     tableClassName="coins-table"

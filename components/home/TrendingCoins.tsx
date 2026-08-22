@@ -17,7 +17,7 @@ const TrendingCoins = async () => {
 
     const columns: DataTableColumn<TrendingCoin>[] = [
         {
-            header: 'Name',
+            header: '名称',
             cellClassName: 'name-cell',
             cell: (coin) => {
                 const item = coin.item;
@@ -30,13 +30,13 @@ const TrendingCoins = async () => {
             },
         },
         {
-            header: '24h Change',
+            header: '24小时涨跌',
             cellClassName: 'name-cell',
             cell: (coin) => {
                 const item = coin.item;
                 const isTrendingUp = item.data.price_change_percentage_24h.usd > 0;
                 return (
-                    <div className={cn('price-change', isTrendingUp ? 'text-green-500' : 'text-red-500')}>
+                    <div className={cn('price-change', isTrendingUp ? 'text-red-500' : 'text-green-500')}>
                         <p>
                             {isTrendingUp ? (
                                 <TrendingUp width={16} height={16} />
@@ -49,7 +49,7 @@ const TrendingCoins = async () => {
             },
         },
         {
-            header: 'Price',
+            header: '价格',
             cellClassName: 'price-cell',
             cell: (coin) => formatCurrency(coin.item.data.price),
         },
@@ -57,7 +57,7 @@ const TrendingCoins = async () => {
 
     return (
         <div id="trending-coins">
-            <h4>Trending coins</h4>
+            <h4>热门币种</h4>
             {trendingCoins ? (
                 <div>
                     <DataTable

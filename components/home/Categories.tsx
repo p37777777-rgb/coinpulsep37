@@ -18,12 +18,12 @@ const Categories = async () =>{
     const columns:DataTableColumn<Category>[]=[
         //名字
         {
-            header:'Category',
+            header:'分类',
             cellClassName:'category-cell',
             cell:(category)=> category.name},
         //币种
         {
-            header:'Top Gainers',
+            header:'热门币种',
             cellClassName:'top-gainers-cell',
             cell:(category)=>
                 category.top_3_coins.map((coin)=>(
@@ -31,12 +31,12 @@ const Categories = async () =>{
                 )),
         },
         {
-            header:'24h Change',
+            header:'24小时涨跌',
             cellClassName:'change-header-cell',
             cell: (category) => {
                 const isTrendingUp = category.market_cap_change_24h > 0;
                 return (
-                    <div className={cn( 'change-cell000', isTrendingUp ? 'text-green-500' : 'text-red-500')}>
+                    <div className={cn( 'change-cell000', isTrendingUp ? 'text-red-500' : 'text-green-500')}>
                         <p className="flex items-center">
                             {isTrendingUp ? (
                                 <TrendingUp width={20} height={20} />
@@ -50,19 +50,19 @@ const Categories = async () =>{
             },
         },
         {
-            header:'Market Cap',
+            header:'市值',
             cellClassName:'market-cap-cell',
             cell:(category)=>formatCurrency(category.market_cap),
         },
         {
-            header:'24h Volume',
+            header:'24小时成交量',
             cellClassName:'volume-cell',
             cell:(category)=>formatCurrency(category.volume_24h),
         }
     ];
     return (
         <div id="categories" className="custom-scrollbar">
-            <h4>Top Categories</h4>
+            <h4>热门分类</h4>
             <DataTable
                 columns = {columns}
                 data = {categories?.slice(0,10)}

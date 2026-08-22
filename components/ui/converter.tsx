@@ -5,9 +5,7 @@ import {formatCurrency} from "@/lib/utils";
 import {
     Select,
     SelectContent,
-    SelectGroup,
     SelectItem,
-    SelectLabel,
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select"
@@ -35,15 +33,6 @@ const Converter = ({symbol,icon,priceList}:ConverterProps) => {
                         <img src={icon} alt="symbol" width={20} height={20} />
                         <p>{symbol.toUpperCase()}</p>
                     </div>
-                </div>
-
-                <div className="divider">
-                    <div className="line"/>
-                    <img
-                        src="/converter.svg"
-                        alt="symbol"
-                        width={20}
-                        height={20} />
                 </div>
 
                 <div className="output-wrapper">
