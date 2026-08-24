@@ -36,6 +36,8 @@ export const getCandlestickConfig = (): CandlestickSeriesPartialOptions => ({
     downColor: CHART_COLORS.candleDown,
     wickUpColor: CHART_COLORS.candleUp,
     wickDownColor: CHART_COLORS.candleDown,
+    borderUpColor: CHART_COLORS.candleUp,
+    borderDownColor: CHART_COLORS.candleDown,
     borderVisible: true,
     wickVisible: true,
 });

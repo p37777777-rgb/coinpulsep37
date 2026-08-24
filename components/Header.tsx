@@ -18,7 +18,7 @@ const Header = () => {
                 <Link href="/">
                     <span className="brand-lockup">
                         <span className="brand-mark">
-                            <Image src="/logo.svg" alt="" width={122} height={30} />
+                            <Image src="/CoinSiteLOGO.png" alt="" width={122} height={30} />
                         </span>
                         <span className="brand-name">CoinSite</span>
                     </span>

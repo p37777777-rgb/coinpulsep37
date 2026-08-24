@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CoinSite
+
+CoinSite is a cryptocurrency market dashboard built with Next.js. It brings together live market data, trending assets, category summaries, coin search, price charts, conversion tools, and detailed coin views in a focused terminal-style interface.
+
+## Features
+
+- Bitcoin market overview with interactive candlestick charts
+- Trending coins and popular market categories
+- Paginated cryptocurrency market list sorted by market capitalization
+- Search by coin name or symbol, with keyboard support via `Ctrl + K`
+- Individual coin pages with live pricing, market statistics, pool data, links, and a currency converter
+- Chart time ranges from one day to the full available history
+- CoinGecko-powered data fetching with caching and request timeouts
+
+## Tech Stack
+
+- Next.js 16 with React 19 and TypeScript
+- Tailwind CSS 4
+- CoinGecko API and GeckoTerminal pool data
+- Lightweight Charts for candlestick charts
+- Lucide React for interface icons
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Node.js 20 or newer
+- A CoinGecko API key
+
+### Environment Variables
+
+Create a `.env.local` file in the project root:
+
+```env
+COINGECKO_BASE_URL=https://api.coingecko.com/api/v3
+COINGECKO_API_KEY=your_coingecko_api_key
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`COINGECKO_BASE_URL` should point to the CoinGecko API endpoint available for your plan. The application checks for both variables when it starts.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Install and Run
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+Open `http://localhost:3000` in your browser.
 
-To learn more about Next.js, take a look at the following resources:
+## Available Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run dev    # Start the development server
+npm run build  # Create a production build
+npm run start  # Run the production server
+npm run lint   # Run ESLint
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```text
+app/                 Application routes and API endpoints
+components/          Dashboard, chart, search, table, and shared UI components
+lib/                 CoinGecko data access and utility functions
+public/              Static assets
+constants.ts         Chart and interface configuration
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Data Source
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Market data is provided by CoinGecko. Data availability, rate limits, and endpoint access depend on the API plan and network connectivity.
+
+## Disclaimer
+
+CoinSite is an informational dashboard only. It does not provide investment, trading, or financial advice.

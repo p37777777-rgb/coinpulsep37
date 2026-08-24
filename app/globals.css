@@ -190,15 +190,15 @@
       }
 
       .brand-mark {
-        @apply block size-7 overflow-hidden;
+        @apply block size-9 overflow-hidden;
 
         img {
-          @apply h-7 w-auto max-w-none;
+          @apply h-9 w-auto max-w-none;
         }
       }
 
       .brand-name {
-        @apply text-xl font-semibold tracking-tight text-white;
+        @apply text-2xl font-semibold tracking-tight text-white;
       }
 
       nav {
